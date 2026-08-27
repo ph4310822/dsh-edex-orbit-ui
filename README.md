@@ -1,65 +1,57 @@
-# dsh-edex-ui
+# eDEX-UI ORBIT
 
-**DeepSeek Harness eDEX-UI shell plugin** — a terminal-inspired by https://github.com/GitSquared/edex-ui overlay for the
-DSH web GUI. Adds a classic eDEX-UI layout: system telemetry left bar, world-map
-right bar, filesystem browser, and a terminal-styled composer input — all wrapped
-around the original UI.
+> **Electric-blue HUD orbital console** — a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) eDEX-UI shell variant, themed from the `hud-ui-elements-set-...-MN6WWB.jpg` reference.
 
-![dsh-edex-ui screenshot](packages/bundle/assets/screenshot.png)
+![ORBIT theme preview](preview.gif)
 
-## Features
+An electric-blue (`#0588e4`) eDEX-UI shell on near-black (`#0c0c0c`) with thin 1px HUD-wireframe card frames, blue glow, and a signature **ORBITAL RADAR** featured widget. The reference's sci-fi HUD language — a multi-ring orbital radar, ring gauges, status bars, and data charts — is implemented in the live eDEX shell bars around the original DSH workspace.
 
-- **Left bar** — system overview panel: CPU, memory, swap, processes, platform
-  info, and thermal/power state, with per-core CPU sparklines
-- **Right bar** — network status + encom-globe world view with endpoint markers
-  and spline links, plus a dual up/down traffic chart with grid
-- **Top panel** — an empty full-width strip overlaying the shell's top edge
-  above every layer (ready for future chrome)
-- **Bottom panel** — one strip hosting three swappable widgets, each wrapped in
-  the same title/border chrome:
-  - **DIR** — filesystem browser as a terminal-style LIST (icon + name +
-    DIR/FILE), the same width as the left bar, with storage bar
-  - **PREVIEW** — file preview / editor pane (text, code, images), spanning
-    the center region
-  - **TERMINAL** — a real host shell: commands execute through the
-    `systemMetrics.runCommand` Remote (`sh -c`, 30s timeout), with client-side
-    `cd`/`clear`/`help`/`pwd`, ↑/↓ history, and a prompt that follows the
-    filesystem browser until you run your first command
-- **Terminal-styled composer** — flattened input capsule, green block caret, and
-  a `~/<workspace>` path prompt at the left edge of the input area
-- **Workspace-follow** — the dir panel and prompt track the active conversation's
-  workspace; switching sessions navigates both the filesystem browser and the
-  prompt
-- **Green-on-black skin** — token overrides recolour the entire original UI to
-  terminal green, without touching the user's theme preference
+## Theme
+
+| Property | Value |
+|----------|-------|
+| Background | `#0c0c0c` |
+| Panel tone | `#090e23` |
+| Primary accent | `#0588e4` (electric blue) |
+| Secondary accent | `#113f5f` (dark blue) |
+| Text primary | `#ffffff` |
+| Semantic | success `#24c58a`, warn `#f0b429`, error `#f43f5e` |
+| Card frames | 1px full rectangles `#9fc4e8`, 0px radius, subtle blue glow |
+| Active indicators | electric-blue `#0588e4` glow |
+
+## Widgets
+
+| Widget | Reference match | Description |
+|--------|----------------|-------------|
+| **RING GAUGE** | cpu (high) | Circular gauge with concentric rings and ticks |
+| **PROCESSES** | — | Top processes table + loadavg footer |
+| **STATUS BARS** | network-status (high) | Segmented status/progress bars |
+| **ORBITAL RADAR** | globe (featured) | Multi-ring radar: concentric rings, glow arcs, tick ring, crosshair, rotating sweep |
+| **DATA CHART** | traffic (high) | Up/down waveform chart over a light grid |
+| **FILES** | — | Filesystem browser |
+| **PREVIEW** | — | File preview/editor |
+| **TERMINAL** | — | Host terminal |
+
+## Animations
+
+- **ORBITAL RADAR sweep**: 8s linear rotation (CSS `@keyframes`, symmetric bounding-box pivot verified)
 
 ## Installation
 
-The plugin is published to npm as `@danielng23/dsh-edex-ui`. From the harness
-checkout:
-
-```sh
-pnpm dsh plugin --profile web add @danielng23/dsh-edex-ui
-pnpm dsh web   # serves the eDEX shell over the default GUI
+```bash
+pnpm dsh plugin add @danielng23/dsh-edex-orbit-ui
 ```
 
-To run the local checkout instead of the npm release (for development), add
-the bundle with a `file:` path — its `file:` dependency specs link the local
-sub-packages:
-
-```sh
-pnpm dsh plugin --profile web add file:/path/to/dsh-edex-ui/packages/bundle
-```
-
-See [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) for the three-instance port
-layout (3080 baseline / 3081 npm / 3083 local), the build, and the iteration
-workflow.
+Restart the harness (`pnpm dsh --port 3084`), then open **Settings → General → Theme Color** and pick **Orbit Blue** (or any preset).
 
 ## Development
 
-See [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) for the full build, install,
-and iteration workflow. The widget architecture for the shell bars is
-documented in [WIDGETS.md](WIDGETS.md).
+```bash
+git clone https://github.com/ph4310822/dsh-edex-orbit-ui
+cd dsh-edex-orbit-ui
+DSH_HARNESS=../deepseek-harness pnpm link
+pnpm build
+```
 
 ## Packages
 
