@@ -32,6 +32,14 @@ An electric-blue (`#0588e4`) eDEX-UI shell on near-black (`#0c0c0c`) with thin 1
 | **PREVIEW** | — | File preview/editor |
 | **TERMINAL** | — | Host terminal |
 
+## Widget Reconciliation
+
+Per the reference analysis (`analysis.json` `widgets.*`), the reference's
+HUD elements replace matching eDEX slots: **STATUS BARS** → `network-status`,
+**DATA CHART** → `traffic`, **RING GAUGE** → `cpu`, and the signature
+**ORBITAL RADAR** (no eDEX counterpart) replaces the WORLD VIEW globe as the
+featured widget. See `docs/widget-map.md`.
+
 ## Animations
 
 - **ORBITAL RADAR sweep**: 8s linear rotation (CSS `@keyframes`, symmetric bounding-box pivot verified)
