@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "filename": "hud-ui-elements-set-colorful-technology-elements-sci-fi-for-app-cockpit-interface-dashboard-infographics-radar-spaceship-futuristic-circle-MN6WWB.jpg",
+    "slug": "orbit",
+    "source": "vision",
+    "variant": "dsh-edex-ui-orbit",
+    "projectName": "dsh-edex-orbit-ui",
+    "themeLabel": "ORBIT"
+  },
+  "theme": {
+    "background": "#0c0c0c",
+    "panelTone": "#090e23",
+    "primaryAccent": "#0588e4",
+    "secondaryAccent": "#113f5f",
+    "textPrimary": "#ffffff",
+    "textSecondary": "#5a7f9c",
+    "semanticColors": {
+      "success": "#24c58a",
+      "warn": "#f0b429",
+      "error": "#f43f5e",
+      "info": "#0588e4"
+    },
+    "glowColor": "#0588e4",
+    "titleText": "#ffffff",
+    "notes": "Electric blue on near-black with deep navy panels; thin white/light-blue HUD wireframe borders; central multi-ring radar/scan circle with glowing blue arcs."
+  },
+  "borderFeatures": {
+    "frame": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#9fc4e8",
+      "cornerRadiusPx": 0,
+      "glow": null,
+      "notes": "Thin light-blue/white HUD wireframe lines with tick marks, target nodes, and data markers; not heavy frames."
+    },
+    "cards": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#9fc4e8",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#0588e4", "blurPx": 3, "intensity": "subtle" },
+      "notes": "Thin 1px light-blue full rectangles around data panels/gauges, 0px radius, subtle blue glow; HUD wireframe language."
+    },
+    "dividers": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#113f5f",
+      "cornerRadiusPx": 0,
+      "glow": null,
+      "notes": "Thin dark-blue separator lines between elements."
+    },
+    "inputs": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#9fc4e8",
+      "cornerRadiusPx": 0,
+      "glow": null,
+      "notes": "Thin light-blue bordered controls."
+    },
+    "activeIndicators": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#0588e4",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#0588e4", "blurPx": 4, "intensity": "moderate" },
+      "notes": "Electric-blue selection highlight with glow."
+    }
+  },
+  "layout": {
+    "regions": [
+      { "name": "hudCanvas", "topBar": "thin HUD frame strip with tick marks", "leftBar": "gauge panels + charts", "rightBar": "gauge panels + data bars", "bottomBar": "status bars + waveform", "cards": "thin 1px light-blue full rectangles", "gauges": "multiple circular gauges with concentric rings", "radar": "central multi-ring radar/scan circle with glowing blue arcs, tick ring, radial lines" }
+    ]
+  },
+  "keyElements": [
+    { "type": "radar", "description": "Central multi-layer concentric-ring radar/scan circle with glowing blue arcs, tick ring, radial lines, translucent overlays — the signature", "region": "center" },
+    { "type": "gauges", "description": "Multiple circular gauges with concentric rings and ticks around the canvas", "region": "sides" },
+    { "type": "charts", "description": "Data charts, waveform graphs, bar charts, spectrum bars", "region": "sides,bottom" },
+    { "type": "globe", "description": "A globe/world element (small)", "region": "rightBar" },
+    { "type": "wireframe", "description": "Thin HUD wireframe borders with tick marks and target nodes around panels", "region": "frame" }
+  ],
+  "widgets": {
+    "reference": [
+      { "name": "ORBITAL RADAR", "type": "radar", "region": "center", "description": "Central multi-ring radar/scan circle with glowing blue arcs, tick ring, radial lines — the signature" },
+      { "name": "RING GAUGE", "type": "gauge", "region": "sides", "description": "Circular gauge with concentric rings and tick marks" },
+      { "name": "DATA CHART", "type": "chart", "region": "sides", "description": "Data chart / waveform / bar graph panel" },
+      { "name": "STATUS BARS", "type": "status", "region": "bottom", "description": "Status/progress bars with segment markers" },
+      { "name": "GLOBE", "type": "globe", "region": "rightBar", "description": "Small globe/world element" }
+    ],
+    "matches": [
+      { "reference": "RING GAUGE", "slot": "cpu", "match": "high", "notes": "Circular ring gauge with concentric rings and ticks → cpu slot" },
+      { "reference": "DATA CHART", "slot": "traffic", "match": "high", "notes": "Data/waveform chart panel → traffic slot" },
+      { "reference": "STATUS BARS", "slot": "network-status", "match": "high", "notes": "Status/progress bars with segments → network-status slot" },
+      { "reference": "RING GAUGE", "slot": "info", "match": "partial", "notes": "Small ring gauge for info metrics → info slot" }
+    ],
+    "featured": {
+      "reference": "ORBITAL RADAR",
+      "name": "ORBITAL RADAR",
+      "slot": "globe",
+      "description": "Central multi-ring radar/scan circle (concentric rings, blue glow, tick ring, radial lines) — signature, no eDEX counterpart → replaces WORLD VIEW globe"
+    }
+  }
+}
