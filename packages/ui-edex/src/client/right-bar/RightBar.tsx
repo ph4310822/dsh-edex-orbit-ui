@@ -7,18 +7,18 @@
  */
 import type { RightWidgetHooks, RightWidgetSlot } from '../widgets/types.ts'
 import { WidgetSection } from '../widgets/WidgetSection.tsx'
-import { GlobeWidget } from './widgets/GlobeWidget.tsx'
+import { OrbitalRadarWidget } from './widgets/OrbitalRadarWidget.tsx'
 import { NetworkStatusWidget } from './widgets/NetworkStatusWidget.tsx'
 import { TrafficWidget } from './widgets/TrafficWidget.tsx'
 import css from './RightBar.module.css'
 
 /** The right panel's widget composition (top to bottom). */
 const RIGHT_WIDGETS: RightWidgetSlot[] = [
-  { id: 'network-status', title: 'NETWORK STATUS', Component: NetworkStatusWidget },
+  { id: 'network-status', title: 'STATUS BARS', Component: NetworkStatusWidget },
   // Compact padding so the square globe fills more of the bar.
-  { id: 'globe', title: 'WORLD VIEW', compact: true, Component: GlobeWidget },
+  { id: 'globe', title: 'ORBITAL RADAR', Component: OrbitalRadarWidget },
   // Flex-fills the bar's leftover height (screen − bottom panel − other sections).
-  { id: 'traffic', title: 'TRAFFIC', fill: true, Component: TrafficWidget },
+  { id: 'traffic', title: 'DATA CHART', fill: true, Component: TrafficWidget },
 ]
 
 /** The right column content (rendered inside the eDEX shell's right bar). */

@@ -17,7 +17,7 @@ export const EDEX_SETTINGS_NAMESPACE = 'ui-edex'
 export const THEME_COLOR_FIELD = 'themeColor'
 
 /** The default theme color — the classic terminal green. */
-export const DEFAULT_THEME_COLOR = '#46f282'
+export const DEFAULT_THEME_COLOR = '#0588e4'
 
 /** Durable theme-color section shared by the Host schema and the browser scope. */
 export interface EdexSettings {
@@ -42,7 +42,7 @@ export interface ThemeColorPreset {
 
 /** Preset swatches offered in the Theme Color settings row. */
 export const THEME_COLOR_PRESETS: readonly ThemeColorPreset[] = Object.freeze([
-  { id: 'terminal', labelKey: 'edex.preset.terminal', color: '#46f282' },
+  { id: 'analyzed', labelKey: 'edex.preset.analyzed', color: '#0588e4' },
   { id: 'amber', labelKey: 'edex.preset.amber', color: '#e6c85c' },
   { id: 'cyan', labelKey: 'edex.preset.cyan', color: '#5ad1e0' },
   { id: 'violet', labelKey: 'edex.preset.violet', color: '#c792ea' },
@@ -51,9 +51,9 @@ export const THEME_COLOR_PRESETS: readonly ThemeColorPreset[] = Object.freeze([
 
 /** The semantic accents that stay fixed across theme colors. */
 export const FIXED_ACCENTS = Object.freeze({
-  amber: '#e6c85c',
-  red: '#e65a5a',
-  cyan: '#5ad1e0',
+  amber: '#f0b429',
+  red: '#f43f5e',
+  cyan: '#0588e4',
 })
 
 /** The full eDEX palette derived from one accent color. */
@@ -185,12 +185,13 @@ function both(value: string): { light: string; dark: string } {
  * them is what makes those glyphs theme-colored like every other icon.
  */
 export function tokenOverridesFor(palette: EdexPalette): ThemeTokenOverrides {
+  const panel = '#0c0c0c'  // shell panel background (theme.background)
   return {
-    // Backgrounds stay black; only the accent's tinted panel tone changes.
-    '--dsw-alias-bg-base': both('#000000'),
-    '--dsw-alias-bg-layer-1': both('#000000'),
-    '--dsw-alias-bg-layer-2': both('#000000'),
-    '--dsw-alias-bg-overlay': both('#000000'),
+    // Backgrounds match the shell panels so the workspace reads as one surface.
+    '--dsw-alias-bg-base': both(panel),
+    '--dsw-alias-bg-layer-1': both(panel),
+    '--dsw-alias-bg-layer-2': both(panel),
+    '--dsw-alias-bg-overlay': both(panel),
     '--dsw-alias-border-l1': both(palette.border),
     '--dsw-alias-border-l2': both(palette.dim),
     '--dsw-alias-border-l3': both(palette.primary),
@@ -207,7 +208,7 @@ export function tokenOverridesFor(palette: EdexPalette): ThemeTokenOverrides {
     '--dsw-alias-state-business-primary': both(palette.primary),
     '--dsw-alias-button-info-fill': both(palette.primary),
     '--dsw-alias-button-info-hover': both(palette.dim),
-    '--dsw-specific-sidebar-fill': both('#000000'),
-    '--dsw-specific-input-major': both('#000000'),
+    '--dsw-specific-sidebar-fill': both(panel),
+    '--dsw-specific-input-major': both(panel),
   }
 }

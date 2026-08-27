@@ -43,6 +43,12 @@ export const CENTER_BOTTOM = '36vh'
 /** The top panel is empty, so it takes no space. Raise to give it height. */
 export const TOP_BAR_HEIGHT = '0px'
 
+/** The workspace title-bar strip height: the center region's title bar
+    occupies this many px at the top of the centerWidget, and the reshaped
+    original-UI frame is inset below it so the workspace content is never
+    covered (KIBO lesson — workspace carries the same widget chrome). */
+export const CENTER_TITLE_HEIGHT = '18px'
+
 /** Placeholder body for the center widget slot (WidgetSection renders children, never the Component). */
 function CenterPlaceholder(): null {
   return null
@@ -51,12 +57,14 @@ function CenterPlaceholder(): null {
 /**
  * The center region slot: wraps the ORIGINAL UI area in the same widget
  * chrome as the shell bars, so it participates in the standard widget
- * vocabulary. The title bar is empty (like the info widget) — the heading is
- * omitted entirely; the scanline texture is the widget's view. `bleed` drops
- * the chrome padding so the texture spans the full region.
+ * vocabulary. The title bar strip (electric-blue, ORBIT WORKSPACE) sits at
+ * the top (~18px); the workspace frame is inset below it so nothing is
+ * covered. `bleed` drops the chrome padding so the texture spans the full
+ * region.
  */
 const CENTER_SLOT: WidgetSlot<Record<string, never>> = {
   id: 'center',
+  title: 'ORBIT WORKSPACE',
   fill: true,
   bleed: true,
   Component: CenterPlaceholder,
@@ -151,9 +159,9 @@ export function EdexShell({
     if (frame === null) return
     const saved = frame.getAttribute('style')
     frame.style.position = 'fixed'
-    // The empty top panel takes no space (TOP_BAR_HEIGHT = 0), so the
-    // original UI tiles from the viewport top like the shell bars.
-    frame.style.top = TOP_BAR_HEIGHT
+    // The center title-bar strip occupies the top of the center region; the
+    // workspace frame is inset below it so the content is never covered.
+    frame.style.top = CENTER_TITLE_HEIGHT
     frame.style.left = CENTER_LEFT
     frame.style.right = CENTER_RIGHT
     frame.style.bottom = CENTER_BOTTOM

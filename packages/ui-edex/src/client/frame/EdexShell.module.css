@@ -122,6 +122,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  /* The workspace frame carries the same widget chrome as the side cards:
+     1px full rectangle in the border tone with a subtle blue glow. */
+  border: 1px solid var(--edex-border);
+  border-radius: 0;
+  box-shadow: 0 0 3px color-mix(in srgb, var(--edex-green) 25%, transparent);
 }
 
 /* The same texture over the center region (the original UI), so the whole

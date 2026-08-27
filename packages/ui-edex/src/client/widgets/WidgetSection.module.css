@@ -1,13 +1,17 @@
-/* Shared widget section chrome: the card with an optional amber heading,
-   plus layout variants used by the shell bars' widget registries. Widgets
-   tile without divider lines between them. */
+/* Shared widget section chrome: the card with an optional heading, plus
+   layout variants used by the shell bars' widget registries. Widgets tile
+   without divider lines between them.
+   ORBIT card language (from analysis.json borderFeatures.cards): thin 1px
+   light-blue full rectangles (#9fc4e8), 0px radius, subtle blue glow — HUD
+   wireframe language matching the reference's data panels. */
 
 .section {
+  position: relative;
   padding: 10px 12px;
 }
 
 .title {
-  color: var(--edex-amber);
+  color: var(--edex-green);
   letter-spacing: 2px;
   margin-bottom: 6px;
 }
@@ -20,26 +24,57 @@
   min-height: 0;
 }
 
-/* Tight padding for full-bleed widgets (the globe). */
+/* Tight padding for full-bleed widgets. */
 .compact {
   padding: 2px 4px;
 }
 
-/* Zero the chrome padding so the widget body owns all inner spacing
-   (full-bleed bottom widgets like the file list and terminal). */
+/* Zero the chrome padding so the widget body owns all inner spacing. */
 .bleed {
   padding: 0;
 }
 
-/* Keep the section heading inset from the card edges when the section body
-   is compact (the globe) or bleed (bottom widgets). The title padding
-   compensates the section's own padding so every title text lands at the
-   same inset as the default sections (10px top, 12px sides):
-   compact section = 2px/4px → title 8px/8px; bleed section = 0 → 10px/12px. */
+/* Keep the section heading inset from the card edges. */
 .compact .title {
   padding: 8px 8px 0;
 }
 
 .bleed .title {
   padding: 10px 12px 0;
+}
+
+/* ── Full-rectangle card frame (ORBIT) ──────────────────────────────────
+   The reference's data panels use thin 1px light-blue HUD wireframe
+   rectangles with a subtle blue glow. Applied as a thin border on the
+   widget section with 0px radius, matching cards.presence = "full". */
+.section {
+  border: 1px solid var(--edex-border);
+  border-radius: 0;
+  box-shadow: 0 0 3px color-mix(in srgb, var(--edex-green) 25%, transparent);
+}
+
+/* The center region hosts the ORIGINAL DSH UI — the workspace must never be
+   occluded by card chrome. Full border/margin/shadow reset so the sidebar,
+   conversation, and composer show through the transparent scanline texture.
+   The workspace frame itself (the .centerWidget container) carries the
+   widget chrome (XRY lesson). */
+.section[data-widget='center'] {
+  border: none;
+  margin: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}
+
+/* The center title bar strip: same visual vocabulary as the widget titles
+   (electric-blue text on the transparent canvas) — the workspace frame below
+   is the .centerWidget border + title. */
+.section[data-widget='center'] .title {
+  margin: 0;
+  padding: 0 12px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 2px;
+  color: var(--edex-green);
 }
